@@ -1,17 +1,13 @@
-
-// DEAR DATA 100: A TERM OF CAFFEINE
-
-
-ArrayList<Drink> drinks = new ArrayList<Drink>();   // one Drink object per observation
+ArrayList<Drink> drinks = new ArrayList<Drink>();   
 String[] DAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 int weeks = 1;
 boolean missingFile = false;
 
-// layout numbers
+
 float marginLeft = 120, marginTop = 140, marginRight = 40, marginBottom = 100;
 float cellW, cellH, maxSize;
 
-// colours
+
 color BG     = color(250, 244, 232);
 color INK    = color(60, 45, 40);
 color COFFEE = color(120, 80, 50);
@@ -20,20 +16,17 @@ color MATCHA = color(110, 170, 80);
 color OTHER  = color(170);
 
 
-// ============================================================
-// THE CLASS: one Drink = one data point (one row of the sheet)
-// ============================================================
 class Drink {
-  // --- properties ---
-  int day;          // 0 = Mon ... 6 = Sun
-  int week;         // 0 = first week
-  float hour;       // 9.25 means 9:15. -1 if I forgot to write it down
-  String type;      // coffee, redbull, matcha, none ...
-  String place;     // home, shop, cafe
-  float mg;         // caffeine in mg
-  float x, y, size; // where and how big it is on screen
+ 
+  int day;         
+  int week;       
+  float hour;       
+  String type;     
+  String place;     
+  float mg;        
+  float x, y, size; 
 
-  // --- constructor: runs when we write new Drink(...) ---
+
   Drink(int day, int week, float hour, String type, String place, float mg) {
     this.day = day;
     this.week = week;
@@ -43,7 +36,7 @@ class Drink {
     this.mg = mg;
   }
 
-  // --- turn the data into a position and a size ---
+
   void layout() {
     float centreX = marginLeft + day * cellW + cellW / 2;
     float centreY = marginTop + week * cellH + cellH / 2;
@@ -55,7 +48,7 @@ class Drink {
     else size = map(mg, 0, 100, 8, maxSize);
   }
 
-  // --- draw this drink ---
+
   void display() {
     if (type.equals("none")) {            // no caffeine: empty ring
       noFill();
@@ -83,7 +76,7 @@ class Drink {
     return OTHER;
   }
 
-  // --- helpers for the hover box ---
+
   boolean isNear(float mx, float my) {
     return dist(mx, my, x, y) < max(size / 2, 14);
   }
@@ -98,9 +91,7 @@ class Drink {
 }
 
 
-// ============================================================
-// SETUP: load the data and build the Drink objects
-// ============================================================
+
 void setup() {
   size(1000, 800);
   textFont(createFont("SansSerif", 14));
@@ -108,7 +99,7 @@ void setup() {
   for (Drink d : drinks) d.layout();
 }
 
-// get one cell of a row as clean lowercase text ("" if empty)
+
 String cleanText(TableRow row, int col) {
   if (col >= row.getColumnCount()) return "";
   String s = row.getString(col);
@@ -116,7 +107,7 @@ String cleanText(TableRow row, int col) {
   return s.trim().toLowerCase();
 }
 
-int dayNumber(String text) {                 // "thur" -> 3
+int dayNumber(String text) {                
   if (text.length() < 3) return -1;
   String firstThree = text.substring(0, 3);
   for (int i = 0; i < 7; i++) {
@@ -125,7 +116,7 @@ int dayNumber(String text) {                 // "thur" -> 3
   return -1;
 }
 
-float hourNumber(String text) {              // "9:15" -> 9.25
+float hourNumber(String text) {             
   String[] parts = split(text, ':');
   if (parts.length != 2) return -1;
   return float(parts[0]) + float(parts[1]) / 60.0;
@@ -143,8 +134,8 @@ void loadData() {
 
   for (TableRow row : table.rows()) {
     int day = dayNumber(cleanText(row, 0));
-    if (day < 0) continue;                       // skip blank/odd rows
-    if (day <= lastDay) week++;                  // day number went back -> new week
+    if (day < 0) continue;                      
+    if (day <= lastDay) week++;                 
     lastDay = day;
 
     String time  = cleanText(row, 1);
@@ -152,14 +143,14 @@ void loadData() {
     String place = cleanText(row, 4);
     String mgText = cleanText(row, 3);
 
-    // clean up the messy bits
+ 
     if (time.equals("none") || type.equals("none")) type = "none";
-    if (type.startsWith("re") && type.endsWith("bull")) type = "redbull";   // "rebull"
-    if (place.contains("cafe")) place = "cafe";                              // "city cafe"
+    if (type.startsWith("re") && type.endsWith("bull")) type = "redbull";   
+    if (place.contains("cafe")) place = "cafe";                              
 
     float mg = 0;
     if (mgText.length() > 0) mg = float(mgText);
-    else if (type.equals("redbull")) mg = 80;    // missing mg: use usual amount
+    else if (type.equals("redbull")) mg = 80;    
     else if (type.equals("coffee"))  mg = 96;
     else if (type.equals("matcha"))  mg = 48;
 
@@ -173,18 +164,10 @@ void loadData() {
 }
 
 
-// ============================================================
-// DRAW
-// ============================================================
 void draw() {
   background(BG);
 
-  if (missingFile) {
-    fill(INK);
-    textAlign(LEFT, TOP);
-    textSize(18);
-    text("Could not find caffeine.csv\nPut it in a folder called 'data' inside your sketch folder,\nthen press Run again.", 40, 40);
-    return;
+
   }
 
   drawGrid();
